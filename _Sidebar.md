@@ -1,0 +1,9 @@
+* [Home](https://github.com/mscuttari/KaolDB/wiki)
+* [Installation](https://github.com/mscuttari/KaolDB/wiki/Installation)
+* Usage
+  * [Databases](https://github.com/mscuttari/KaolDB/wiki/Databases)
+  * [Entities](https://github.com/mscuttari/KaolDB/wiki/Entities)
+  * [Relationships](https://github.com/mscuttari/KaolDB/wiki/Relationships)
+  * [Inheritance](https://github.com/mscuttari/KaolDB/wiki/Inheritance)
+  * [Queries](https://github.com/mscuttari/KaolDB/wiki/Queries)
+* [FAQ](https://github.com/mscuttari/KaolDB/wiki/FAQ)
