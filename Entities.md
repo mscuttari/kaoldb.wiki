@@ -1,4 +1,4 @@
-Each entity class must be marked with the **@Entity** annotation and must be added to the **persistence.xml** file as explained here.
+Each entity class must be marked with the **@Entity** annotation and must be added to the **persistence.xml** file as explained [here](https://github.com/mscuttari/KaolDB/wiki/Databases#persistence-file).
 The entity attributes, which in the end maps to database structure and properties, can then be set as explained in the following chapters.
 
 ## Table
