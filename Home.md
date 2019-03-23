@@ -5,7 +5,7 @@ KaolDB is a framework that offers an ORM service for the Android OS. So, it offe
 This framework offers the features of entity inheritance and polymorphic queries, which are not offered by any similiar tools at the moment of this project creation. These features are implemented only by more server related frameworks such as Hibernate, which anyway would represent an overkill for an Android device.
 
 ## Language
-The framework is currently written in Java, but a future expansion to Kotlin or C++ may become real.
+The framework is fully written in Java.
 
 ## Compatibility
 The minimum required Android SDK version is 11.
