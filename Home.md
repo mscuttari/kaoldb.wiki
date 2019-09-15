@@ -8,7 +8,7 @@ This framework offers the features of entity inheritance and polymorphic queries
 The framework is fully written in Java.
 
 ## Compatibility
-The minimum required Android SDK version is 11.
+The minimum required Android SDK version is 14.
 
 ## Usage
 The classes and the annotations should result familiar for people already knowing the JPA standards, as they follow them as much as possible. For people new to the sector, a detailed usage in explained in the following chapters.
