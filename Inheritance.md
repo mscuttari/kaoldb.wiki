@@ -1,14 +1,34 @@
-You can choose between 2 strategies which map the inheritance structure of your domain model to different table structures: single table and joined. The table per class strategy, present in the JPA framework, is not supported due to its excessive overhead in queries. Both the strategies allow you to use polymorphic queries.
+When an entity class is extended, a table for each parent and child entity class is created, each one table holding only the columns specific to its entity class. A small exception is for the primary keys, which are inherited by the children tables in order to join them to the parent ones at query time.
 
-## Single table
+Every parent entity must specify a discriminator column, which must already exist in the table and is internally used to identify the child type of each parent tuple. The specified column can also be a join column that indeed refers to another entity.
 ```java
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-```
-The single table strategy maps both parent and children entities to the same database table. This approach makes polymorphic queries very efficient and provides the best performance. Anyway, each record uses only a subset of the available columns and sets the rest of them to null. This way **you can't use not null constraints on any column that isn’t shared between all entities**.
+@DiscriminatorColumn(name = "type", discriminatorType = DiscriminatorType.STRING)
+public abstract class Parent {
+    @Id
+    @Column(name = "id")
+    public long id;
 
-## Joined
-```java
-@Inheritance(strategy = InheritanceType.JOINED)
+    @Column(name = "type")
+    private String type; // private visibility just to avoid externally set values that may be invalid
+}
+
+// The Parent table will have the "id" and "type" columns.
 ```
-The joined table approach maps both parent and children entities to their own database tables. This sounds similar to the table per class strategy, but this time also the parent class gets mapped to a database table. This table contains columns for all shared entity attributes. The tables of the children are much smaller than in the table per class strategy: they hold only the columns specific for the mapped entity class and the primary keys with the same values as the record in the table of the superclass. All queries requires to join an amount of tables equal to the children number and this overhead makes them slower than the simpler queries generated for the single table strategy.
-The joined inheritance strategy is in general the right compromise between performance and maintainability. Therefore, **this is the suggested strategy in case of entity extension**.
+
+Every child entity must specify its discriminator value, in order to specify which value should be stored in the discriminator column of the parent entity.
+```java
+@DiscriminatorValue(value = "one")
+public class ChildOne extends Parent {
+    @Column(name = "test1")
+    public String col;
+}
+
+@DiscriminatorValue(value = "two")
+public class ChildTwo extends Parent {
+    @Column(name = "test2")
+    public int col;
+}
+
+// The ChildOne table will have the "id" and "test1" columns. The "id" column is inherited by Parent.
+// The ChildTwo table will have the "id" and "test2" columns. The "id" column is inherited by Parent.
+```
