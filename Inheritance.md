@@ -1,6 +1,6 @@
 When an entity class is extended, a table for each parent and child entity class is created, each one table holding only the columns specific to its entity class. A small exception is for the primary keys, which are inherited by the children tables in order to join them to the parent ones at query time.
 
-Every parent entity must specify a discriminator column, which must already exist in the table and is internally used to identify the child type of each parent tuple. The specified column can also be a join column that indeed refers to another entity.
+Every parent entity must specify a discriminator column, which is internally used to identify the child type of each parent tuple. The specified column is not required to exist already and can also be a join column that indeed refers to another entity.
 ```java
 @DiscriminatorColumn(name = "type", discriminatorType = DiscriminatorType.STRING)
 public abstract class Parent {
